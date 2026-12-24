@@ -1,0 +1,354 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import './transicoes.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Poppins', sans-serif;
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --color-ia: var(--ia);
+    --color-ia-foreground: var(--ia-foreground);
+    --color-positivo: var(--positivo);
+    --color-apagado: var(--apagado);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+    --shadow-card: 0 8px 24px rgb(0 0 0 / var(--sombra));
+    --shadow-pill: 0 6px 14px rgb(0 0 0 / var(--sombra));
+    --shadow-primary: 0 6px 18px rgb(255 106 31 / 0.32);
+    --shadow-ia: 0 6px 18px rgb(154 53 245 / 0.36);
+}
+
+@utility pb-barra-* {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom) + --spacing(--value(integer)));
+}
+
+@media (width >= 64rem) {
+    html {
+        font-size: clamp(66%, min(100svh / 53.75, 100vw / 87.5), 100%);
+    }
+}
+
+:root {
+    --curva: cubic-bezier(0.22, 1, 0.36, 1);
+    --sobra: clamp(0rem, 100svh - 53.75rem, 10.3125rem);
+    --margem-tela: calc(1.25rem + var(--sobra) * 0.0909);
+    --folga: calc(1.25rem + var(--sobra) * 0.0727);
+    --margem-cartao: calc(1.5rem + var(--sobra) * 0.0485);
+    --altura-analise: calc(4.75rem + var(--sobra) * 0.1212);
+    --altura-linha: calc(2.9rem + var(--sobra) * 0.0582);
+
+    --radius: 0.625rem;
+
+    color-scheme: light;
+    --background: #f3f3f3;
+    --foreground: #151515;
+    --card: #ffffff;
+    --card-foreground: #151515;
+    --popover: #ffffff;
+    --popover-foreground: #151515;
+    --primary: #ff6a1f;
+    --primary-foreground: #151515;
+    --secondary: #ececec;
+    --secondary-foreground: #151515;
+    --muted: #ececec;
+    --muted-foreground: #636363;
+    --accent: #e4e4e4;
+    --accent-foreground: #151515;
+    --destructive: #c8232c;
+    --border: #e2e2e2;
+    --input: #dcdcdc;
+    --ring: #7a7a7a;
+    --ia: #9a35f5;
+    --ia-foreground: #ffffff;
+    --positivo: #157f3a;
+    --ia-suave: #e6d2fb;
+    --apagado: #6b6b6b;
+    --sombra: 0.1;
+    --ajuste-cor: 50%;
+}
+
+.dark {
+    color-scheme: dark;
+    --background: #151515;
+    --foreground: #ffffff;
+    --card: #1e1e1e;
+    --card-foreground: #ffffff;
+    --popover: #2b2b2b;
+    --popover-foreground: #ffffff;
+    --primary: #ff6a1f;
+    --primary-foreground: #151515;
+    --secondary: #2b2b2b;
+    --secondary-foreground: #ffffff;
+    --muted: #2b2b2b;
+    --muted-foreground: #a8a8a8;
+    --accent: #3a3a3a;
+    --accent-foreground: #ffffff;
+    --destructive: #ff6467;
+    --border: #303030;
+    --input: #303030;
+    --ring: #8b8b8b;
+    --ia: #9a35f5;
+    --ia-foreground: #ffffff;
+    --positivo: #2fd05a;
+    --ia-suave: #35194f;
+    --apagado: #858585;
+    --sombra: 0.35;
+    --ajuste-cor: 0%;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    html {
+        @apply font-sans;
+    }
+    body {
+        @apply bg-background text-foreground antialiased;
+    }
+    button:not(:disabled),
+    [role='button']:not(:disabled) {
+        cursor: pointer;
+    }
+    :is([class*='group/button'], [class*='group/toggle ']):active {
+        scale: 0.96;
+    }
+    .lucide-chevron-down {
+        transition: rotate 200ms ease-out;
+    }
+    [aria-expanded='true'] > .lucide-chevron-down {
+        rotate: 180deg;
+    }
+}
+
+@utility anim-entrar {
+    animation: entrar calc(var(--entrada, 1) * 260ms) var(--curva)
+        calc(var(--entrada, 1) * min(var(--atraso, 0ms) * 0.4, 140ms)) backwards;
+}
+@utility anim-surgir {
+    animation: surgir calc(var(--entrada, 1) * 260ms) ease-out
+        calc(var(--entrada, 1) * min(var(--atraso, 0ms) * 0.4, 140ms)) backwards;
+}
+@utility anim-sair {
+    overflow: hidden;
+    animation: sair 250ms var(--curva) 150ms both;
+}
+@utility anim-crescer-y {
+    transform-origin: bottom;
+    animation: crescer-y calc(var(--entrada, 1) * 700ms) var(--curva)
+        calc(var(--entrada, 1) * var(--atraso, 0ms)) backwards;
+}
+@utility anim-crescer-x {
+    transform-origin: left;
+    animation: crescer-x calc(var(--entrada, 1) * 800ms) var(--curva)
+        calc(var(--entrada, 1) * var(--atraso, 0ms)) backwards;
+}
+@utility anim-revelar {
+    animation: revelar calc(var(--entrada, 1) * 900ms) var(--curva)
+        calc(var(--entrada, 1) * var(--atraso, 0ms)) backwards;
+}
+@utility anim-anel {
+    animation: anel calc(var(--entrada, 1) * 1100ms) var(--curva)
+        calc(var(--entrada, 1) * var(--atraso, 0ms)) backwards;
+}
+
+@utility anim-rolar {
+    --espera: calc(var(--ordem) * 35ms);
+    top: calc((11 + var(--digito)) * -1lh);
+    transition: top 650ms var(--curva) var(--espera);
+    animation: rolar 650ms var(--curva) calc(var(--atraso, 0ms) + var(--espera)) backwards;
+}
+
+@utility anim-focar {
+    animation: focar 1000ms ease-out var(--atraso, 0ms) backwards;
+}
+
+@keyframes focar {
+    from {
+        filter: blur(0.25em);
+    }
+}
+@keyframes rolar {
+    from {
+        top: 0;
+    }
+}
+@keyframes entrar {
+    from {
+        opacity: 0;
+        transform: translateY(0.75rem);
+    }
+}
+@keyframes surgir {
+    from {
+        opacity: 0;
+    }
+}
+@keyframes sair {
+    from {
+        height: var(--altura);
+        opacity: 1;
+    }
+    35% {
+        height: var(--altura);
+    }
+    50% {
+        opacity: 0;
+    }
+    to {
+        height: 0;
+        padding-block: 0;
+        border-width: 0;
+        opacity: 0;
+    }
+}
+@keyframes crescer-y {
+    from {
+        transform: scaleY(0);
+    }
+}
+@keyframes crescer-x {
+    from {
+        transform: scaleX(0);
+    }
+}
+@keyframes revelar {
+    from {
+        clip-path: inset(-1rem 100% -1rem 0);
+    }
+    to {
+        clip-path: inset(-1rem 0 -1rem 0);
+    }
+}
+@keyframes anel {
+    from {
+        stroke-dasharray: 0 1;
+    }
+}
+
+.trocando-tema,
+.trocando-tema * {
+    transition: none !important;
+}
+.trocando-tema::view-transition {
+    pointer-events: none;
+}
+.trocando-tema::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+.trocando-tema::view-transition-new(root) {
+    animation: espalhar 400ms ease-in-out both;
+    mix-blend-mode: normal;
+}
+@keyframes espalhar {
+    from {
+        clip-path: circle(0 at var(--tema-x) var(--tema-y));
+    }
+    to {
+        clip-path: circle(var(--tema-raio) at var(--tema-x) var(--tema-y));
+    }
+}
+
+.mascote-animado :is(.mascote-corpo, .mascote-olhar, .mascote-olhos) {
+    transform-origin: 75px 75px;
+    animation: mascote-respirar 4s ease-in-out infinite;
+}
+.mascote-animado .mascote-olhar {
+    animation: mascote-olhar 8s ease-in-out infinite;
+}
+.mascote-animado .mascote-olhos {
+    animation: mascote-piscar 8s ease-in-out infinite;
+}
+@keyframes mascote-respirar {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    25% {
+        transform: translateY(-3px) rotate(-2deg) scale(0.985, 1.015);
+    }
+    50% {
+        transform: translateY(1px) rotate(0deg) scale(1.015, 0.985);
+    }
+    75% {
+        transform: translateY(-3px) rotate(2deg) scale(0.985, 1.015);
+    }
+}
+@keyframes mascote-olhar {
+    0%,
+    12%,
+    38%,
+    53%,
+    83%,
+    100% {
+        transform: translate(0, 0);
+    }
+    19%,
+    30% {
+        transform: translate(-12px, -2px);
+    }
+    61%,
+    72% {
+        transform: translate(12px, -3px);
+    }
+}
+@keyframes mascote-piscar {
+    0%,
+    8%,
+    12%,
+    41%,
+    45%,
+    75%,
+    79%,
+    100% {
+        transform: scaleY(1);
+    }
+    10%,
+    43%,
+    77% {
+        transform: scaleY(0.08);
+    }
+    91% {
+        transform: scale(1.09, 0.83);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mascote-animado * {
+        animation: none !important;
+    }
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+    }
+}
